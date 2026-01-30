@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Settings - PropertyPro{% endblock %}
+
+{% block content %}
+<h1 class="page-title mb-6 text-[#333] text-3xl font-semibold">Settings</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+  <!-- ACCOUNT SETTINGS -->
+  <div class="card p-6 bg-white rounded-xl shadow space-y-6">
+    <h3 class="text-xl font-semibold mb-4 text-[#006D77]">Account Settings</h3>
+
+    <form method="POST" enctype="multipart/form-data" class="flex flex-col gap-4">
+      <!-- Profile Picture -->
+      <div class="flex items-center gap-4">
+        <img src="{{ url_for('static', filename='images/' + settings.profile_picture) }}" alt="Profile" class="w-16 h-16 rounded-full border-2 border-[#006D77]">
+        <div class="flex-1 flex flex-col gap-2">
+          <label class="font-medium text-[#333]">Profile Picture</label>
+          <input type="file" name="profile_picture" class="p-2 border rounded-lg">
+        </div>
+      </div>
+
+      <!-- Name & Contact -->
+      <div>
+        <label class="font-medium text-[#333]">Full Name</label>
+        <input type="text" name="full_name" value="{{ settings.full_name }}" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20">
+      </div>
+
+      <div>
+        <label class="font-medium text-[#333]">Email</label>
+        <input type="email" name="email" value="{{ settings.email }}" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20">
+      </div>
+
+      <div>
+        <label class="font-medium text-[#333]">Phone Number</label>
+        <input type="text" name="phone" value="{{ settings.phone }}" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20">
+      </div>
+
+      <button type="submit" name="action" value="update_profile" class="mt-4 bg-[#006D77] hover:bg-[#00565D] text-white py-3 rounded-lg font-semibold transition">
+        Update Profile
+      </button>
+    </form>
+  </div>
+
+  <!-- PREFERENCES & SECURITY -->
+  <div class="card p-6 bg-white rounded-xl shadow space-y-6">
+    <h3 class="text-xl font-semibold mb-4 text-[#006D77]">Preferences & Security</h3>
+
+    <form method="POST" class="flex flex-col gap-4">
+      <!-- Change Password -->
+      <div>
+        <label class="font-medium text-[#333]">Change Password</label>
+        <input type="password" name="current_password" placeholder="Current Password" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20">
+        <input type="password" name="new_password" placeholder="New Password" class="w-full p-3 border rounded-lg mt-2 focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20">
+        <input type="password" name="confirm_password" placeholder="Confirm Password" class="w-full p-3 border rounded-lg mt-2 focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20">
+      </div>
+
+      <!-- Theme Toggle -->
+      <div class="flex items-center justify-between mt-2">
+        <label class="font-medium text-[#333]">Theme</label>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" name="theme_toggle" class="sr-only peer" {% if settings.theme == "Dark" %}checked{% endif %}>
+          <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:bg-[#006D77] transition"></div>
+          <span class="ml-3 text-sm font-medium text-[#333]">{% if settings.theme == "Dark" %}Dark{% else %}Light{% endif %}</span>
+        </label>
+      </div>
+
+      <button type="submit" name="action" value="update_preferences" class="mt-4 bg-[#006D77] hover:bg-[#00565D] text-white py-3 rounded-lg font-semibold transition">
+        Save Changes
+      </button>
+    </form>
+  </div>
+
+</div>
+
+{% if user_role == "manager" %}
+<!-- ADD OWNER/TENANT AND USERS TABLE -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+
+  <!-- Add Property Owner -->
+  <div class="card p-6 bg-white rounded-xl shadow space-y-6">
+    <h3 class="text-xl font-semibold mb-4 text-[#006D77]">Add Property Owner</h3>
+    <form method="POST" class="flex flex-col gap-4">
+      <label>Owner Name</label>
+      <input type="text" name="owner_name" placeholder="Owner Name" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20" required>
+      <label>Owner Email</label>
+      <input type="email" name="owner_email" placeholder="Owner Email" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20" required>
+      <button type="submit" name="action" value="add_owner" class="mt-2 bg-[#006D77] hover:bg-[#00565D] text-white py-3 rounded-lg font-semibold transition">Add Owner</button>
+    </form>
+  </div>
+
+  <!-- Add Tenant -->
+  <div class="card p-6 bg-white rounded-xl shadow space-y-6">
+    <h3 class="text-xl font-semibold mb-4 text-[#006D77]">Add Tenant</h3>
+    <form method="POST" class="flex flex-col gap-4">
+      <label>Tenant Name</label>
+      <input type="text" name="tenant_name" placeholder="Tenant Name" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20" required>
+      <label>Tenant Email</label>
+      <input type="email" name="tenant_email" placeholder="Tenant Email" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20" required>
+      <label>Assign Property</label>
+      <select name="tenant_property" class="w-full p-3 border rounded-lg focus:border-[#006D77] focus:ring focus:ring-[#006D77]/20" required>
+        {% for prop in properties %}
+        <option value="{{ prop }}">{{ prop }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" name="action" value="add_tenant" class="mt-2 bg-[#006D77] hover:bg-[#00565D] text-white py-3 rounded-lg font-semibold transition">Add Tenant</button>
+    </form>
+  </div>
+
+</div>
+
+<!-- USERS LIST TABLE -->
+<div class="card mt-8 p-6 bg-white rounded-xl shadow">
+  <h3 class="text-xl font-semibold mb-4 text-[#006D77]">Users in System</h3>
+  <table class="table w-full">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Assigned Property</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.property or "-" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% endblock %}

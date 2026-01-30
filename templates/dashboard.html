@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - PropertyPro{% endblock %}
+
+{% block content %}
+<h1 class="page-title mb-6">Dashboard Overview</h1>
+
+<!-- SUMMARY CARDS -->
+<div class="dashboard grid grid-cols-1 md:grid-cols-4 gap-6">
+
+  <div class="card p-6 bg-white rounded-xl shadow text-center">
+    <h3 class="text-lg text-gray-600">Total Properties</h3>
+    <div class="value text-2xl font-bold text-[#006D77]">25</div>
+  </div>
+
+  <div class="card p-6 bg-white rounded-xl shadow text-center">
+    <h3 class="text-lg text-gray-600">Occupied Units</h3>
+    <div class="value text-2xl font-bold text-[#006D77]">18</div>
+  </div>
+
+  <div class="card p-6 bg-white rounded-xl shadow text-center">
+    <h3 class="text-lg text-gray-600">Pending Payments</h3>
+    <div class="value text-2xl font-bold text-[#FFB703]">6</div>
+  </div>
+
+  <div class="card p-6 bg-white rounded-xl shadow text-center">
+    <h3 class="text-lg text-gray-600">Total Revenue (This Month)</h3>
+    <div class="value text-2xl font-bold text-[#065f46]">sh.12,450</div>
+  </div>
+
+</div>
+
+<!-- PERFORMANCE CHARTS -->
+<h2 class="section-title mt-10 mb-4">Revenue & Expenses Overview</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <!-- Revenue Performance Chart -->
+  <div class="card p-6 bg-white rounded-xl shadow">
+    <h3 class="text-xl font-semibold mb-4 text-[#006D77]">Property Revenue Performance</h3>
+    <div class="h-64 flex items-center justify-center text-gray-400">
+      <!-- Placeholder for Chart.js or similar -->
+      Revenue chart placeholder
+    </div>
+  </div>
+
+  <!-- Expenses Chart -->
+  <div class="card p-6 bg-white rounded-xl shadow">
+    <h3 class="text-xl font-semibold mb-4 text-[#006D77]">Expenses Overview</h3>
+    <div class="h-64 flex items-center justify-center text-gray-400">
+      <!-- Placeholder for Chart.js or similar -->
+      Expenses chart placeholder
+    </div>
+  </div>
+</div>
+
+<!-- RECENT PAYMENTS TABLE -->
+<h2 class="section-title mt-10 mb-4">Recent Payments</h2>
+<table class="table w-full rounded-xl overflow-hidden shadow">
+  <thead>
+    <tr>
+      <th>Tenant</th>
+      <th>Property</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th>Reference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>John Doe</td>
+      <td>Greenwood Apartments</td>
+      <td>sh.600</td>
+      <td><span class="badge paid">Paid</span></td>
+      <td>MPESA: AB12345XY</td>
+    </tr>
+    <tr>
+      <td>Jane Smith</td>
+      <td>Sunset Villas</td>
+      <td>sh.750</td>
+      <td><span class="badge pending">Pending</span></td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>Alex Kim</td>
+      <td>Hilltop Residency</td>
+      <td>sh.500</td>
+      <td><span class="badge overdue">Overdue</span></td>
+      <td>MPESA: XY98765AB</td>
+    </tr>
+  </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+<aside class="fixed top-0 left-0 z-40 w-64 bg-[#006D77] text-white h-full p-6 
+            transform -translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col">
+
+  <!-- Logo -->
+  <a href="{{ url_for('index') }}" 
+     class="text-2xl font-bold mb-10 block text-white tracking-wide">
+      PropertyPro
+  </a>
+
+  <!-- Navigation Links -->
+  <nav class="flex flex-col gap-2 text-[1.05rem] font-medium">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="py-2.5 px-4 rounded-lg transition 
+       hover:bg-[#00565D] 
+       {{ 'bg-[#00565D]' if request.path=='/dashboard' else '' }}">
+      Dashboard
+    </a>
+
+    <a href="{{ url_for('properties') }}"
+       class="py-2.5 px-4 rounded-lg transition 
+       hover:bg-[#00565D]
+       {{ 'bg-[#00565D]' if request.path=='/properties' else '' }}">
+      Properties
+    </a>
+
+    <a href="{{ url_for('payments') }}"
+       class="py-2.5 px-4 rounded-lg transition 
+       hover:bg-[#00565D]
+       {{ 'bg-[#00565D]' if request.path=='/payments' else '' }}">
+      Payments
+    </a>
+
+    <a href="{{ url_for('owner_dashboard') }}"
+        class="py-2.5 px-4 rounded-lg transition 
+        hover:bg-[#00565D]
+        {{ 'bg-[#00565D]' if request.path=='/owner_dashboard' else '' }}">
+      Owner
+    </a>
+
+    <a href="{{ url_for('settings') }}"
+       class="py-2.5 px-4 rounded-lg transition 
+       hover:bg-[#00565D]
+       {{ 'bg-[#00565D]' if request.path=='/settings' else '' }}">
+      Settings
+    </a>
+
+  </nav>
+
+  <!-- Profile Section (Pinned Bottom) -->
+  <div class="mt-auto pt-6 border-t border-white/20">
+
+    <a href="{{ url_for('login') }}" 
+       class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#00565D] transition">
+
+      <img src="{{ url_for('static', filename='images/usericon.png') }}" 
+           alt="User" class="h-10 w-10 rounded-full border-2 border-white">
+
+      <div class="flex flex-col leading-tight">
+        <span class="font-semibold text-white">Login</span>
+        <span class="text-sm text-white/80">Access Account</span>
+      </div>
+
+    </a>
+
+  </div>
+
+</aside>
+

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Owner Dashboard - PropertyPro{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Property Performance Overview</h1>
+
+<!-- Filters + Export -->
+<div class="flex justify-between items-center mb-6">
+  <select id="monthFilter" class="p-2 border rounded w-48">
+    <option selected>All Months</option>
+    <option>January</option>
+    <option>February</option>
+    <option>March</option>
+    <option>April</option>
+    <option>May</option>
+  </select>
+
+  <a href="{{ url_for('export_owner_report') }}">
+    <button class="bg-[#006D77] text-white px-4 py-2 rounded shadow hover:bg-[#00565D]">
+      Download Revenue Report (PDF)
+    </button>
+  </a>
+</div>
+
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+  <div class="card bg-white p-6 rounded-xl shadow">
+    <h3 class="font-semibold">Total Revenue (This Month)</h3>
+    <p class="text-2xl font-bold mt-2 text-[#006D77]">KES {{ total_revenue }}</p>
+  </div>
+
+  <div class="card bg-white p-6 rounded-xl shadow">
+    <h3 class="font-semibold">Profit Earned</h3>
+    <p class="text-2xl font-bold mt-2 text-[#38A169]">KES {{ total_profit }}</p>
+  </div>
+
+  <div class="card bg-white p-6 rounded-xl shadow">
+    <h3 class="font-semibold">Overall Occupancy Rate</h3>
+    <p class="text-2xl font-bold mt-2 text-[#FFB703]">{{ occupancy_rate }}%</p>
+  </div>
+</div>
+
+<!-- Placeholder Charts -->
+<h2 class="section-title mt-8">Financial & Performance Charts</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h3 class="font-semibold mb-4">Revenue Trends</h3>
+    <!-- <img src="{{ url_for('static', filename='images/chart_placeholder.png') }}" class="w-full rounded shadow"> -->
+  </div>
+
+  <div class="bg-white p-6 rounded-xl shadow">
+    <h3 class="font-semibold mb-4">Profit Growth</h3>
+  <!-- <img src="{{ url_for('static', filename='images/chart_placeholder.png') }}" class="w-full rounded shadow"> -->
+  </div>
+
+  <div class="col-span-1 md:col-span-2 bg-white p-6 rounded-xl shadow">
+    <h3 class="font-semibold mb-4">Occupancy Rate Per Property</h3>
+    <!-- <img src="{{ url_for('static', filename='images/chart_placeholder.png') }}" class="w-full rounded shadow"> -->
+  </div>
+</div>
+
+<!-- Revenue By Property -->
+<h2 class="section-title mt-12">Revenue by Property</h2>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Location</th>
+      <th>Total Units</th>
+      <th>Occupied</th>
+      <th>Occupancy Rate</th>
+      <th>Revenue (This Month)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in property_revenue %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.location }}</td>
+      <td>{{ item.units }}</td>
+      <td>{{ item.occupied }}</td>
+      <td>{{ item.rate }}%</td>
+      <td>KES {{ item.revenue }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<!-- Recent Transactions -->
+<h2 class="section-title mt-12">Recent Transactions</h2>
+
+<table class="table mb-20">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Property</th>
+      <th>Tenant</th>
+      <th>Amount</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for pay in recent_payments %}
+    <tr>
+      <td>{{ pay.date }}</td>
+      <td>{{ pay.property }}</td>
+      <td>{{ pay.tenant }}</td>
+      <td>KES {{ pay.amount }}</td>
+      <td>
+        <span class="badge 
+          {% if pay.status == 'Paid' %}paid
+          {% elif pay.status == 'Pending' %}pending
+          {% else %}overdue
+          {% endif %}">
+          {{ pay.status }}
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

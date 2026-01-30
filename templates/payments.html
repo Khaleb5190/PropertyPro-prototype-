@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Payments - PropertyPro{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Payments</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Tenant</th>
+      <th>Property</th>
+      <th>Month</th>
+      <th>Amount</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>John Doe</td>
+      <td>Greenwood Apartments</td>
+      <td>January</td>
+      <td>$600</td>
+      <td><span class="badge paid">Paid</span></td>
+    </tr>
+
+    <tr>
+      <td>Mary Atieno</td>
+      <td>Sunset Villas</td>
+      <td>January</td>
+      <td>$750</td>
+      <td><span class="badge pending">Pending</span></td>
+    </tr>
+
+    <tr>
+      <td>Kevin Oloo</td>
+      <td>Hilltop Residency</td>
+      <td>January</td>
+      <td>$500</td>
+      <td><span class="badge overdue">Overdue</span></td>
+    </tr>
+  </tbody>
+</table>
+
+{% endblock %}
